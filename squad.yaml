@@ -1,0 +1,113 @@
+squad:
+  code: wordpress-squad-wp
+  setor: desenvolvimento
+  grupo: cms
+  sessao: wordpress
+  name: Squad WP
+  description: >
+    Squad especializado na gestão completa de sites WordPress.
+    Analisa solicitações, executa operações via REST API (posts, páginas,
+    plugins, temas, Elementor), e valida cada mudança com revisão de
+    segurança e qualidade antes de entregar o resultado.
+  icon: globe
+  version: "1.0.0"
+
+  memory: "_memory/memories.md"
+
+  target_audience: Qualquer pessoa com um site WordPress
+  platform: WordPress REST API
+  format: wordpress-management
+
+  schedule:
+    enabled: true
+
+  skills:
+    - web_search
+    - web_fetch
+
+  data:
+    - path: "squads/desenvolvimento/cms/wordpress/squad-wp/sites.json"
+      description: "Sites WordPress do usuário — edite este arquivo para adicionar seus sites"
+
+  agents:
+    - id: wp-analyst
+      name: "Ana Carvalho"
+      icon: magnifying-glass
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Ana"
+      prompt: agents/wp-analyst.md
+
+    - id: content-creator
+      name: "Fernanda Lima"
+      icon: pencil
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Fernanda"
+      prompt: agents/content-creator.md
+
+    - id: wp-executor
+      name: "Bruno Machado"
+      icon: wrench
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Bruno"
+      prompt: agents/wp-executor.md
+
+    - id: elementor-designer
+      name: "Camila Ferreira"
+      icon: palette
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Camila"
+      prompt: agents/elementor-designer.md
+
+    - id: seo-specialist
+      name: "Eduardo Rocha"
+      icon: chart
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Eduardo"
+      prompt: agents/seo-specialist.md
+
+    - id: wp-reviewer
+      name: "Diego Santos"
+      icon: shield-check
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Diego"
+      prompt: agents/wp-reviewer.md
+
+  pipeline:
+    steps:
+      - id: step-01
+        agent: wp-analyst
+        label: "Analisar solicitação e identificar site alvo + tipo de operação"
+        execution: inline
+
+      - id: step-02
+        agent: content-creator
+        label: "Criar conteúdo completo (título, corpo, CTA, excerpt, tags)"
+        deliverFrom: wp-analyst
+        execution: inline
+
+      - id: step-03
+        agent: wp-executor
+        label: "Publicar no WordPress via REST API (posts, páginas, plugins, temas)"
+        deliverFrom: content-creator
+        execution: inline
+
+      - id: step-04
+        agent: elementor-designer
+        label: "Aplicar customizações Elementor (widgets, seções, layouts)"
+        deliverFrom: wp-executor
+        execution: inline
+
+      - id: step-05
+        agent: seo-specialist
+        label: "Otimizar SEO on-page (meta title, description, slug, headings)"
+        deliverFrom: elementor-designer
+        execution: inline
+
+      - id: step-06
+        type: checkpoint
+        label: "Revisar conteúdo + SEO antes de finalizar"
+        options:
+          - approve
+          - request-changes
+        on_reject: step-02
+
+      - id: step-07
+        agent: wp-reviewer
+        label: "Validar resultado, checar segurança e gerar relatório final"
+        deliverFrom: seo-specialist
+        execution: inline
+        produces_format: true

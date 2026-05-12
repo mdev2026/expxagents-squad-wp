@@ -1,0 +1,21 @@
+{
+  "default": "",
+  "sites": [
+    {
+      "_comment": "Exemplo com Application Password (recomendado para WordPress 5.6+)",
+      "name": "meu-site",
+      "label": "Meu Site",
+      "url": "https://meusite.com",
+      "username": "meu-usuario",
+      "app_password": "xxxx xxxx xxxx xxxx xxxx xxxx"
+    },
+    {
+      "_comment": "Exemplo com JWT (use se o site tiver o plugin JWT Authentication)",
+      "name": "outro-site",
+      "label": "Outro Site",
+      "url": "https://outrosite.com",
+      "username": "meu-usuario",
+      "jwt_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+    }
+  ]
+}
